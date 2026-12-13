@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1060" viewBox="0 0 1200 1060" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title id="title">How Zunde fits together</title>
+<desc id="desc">An agent and its harness run in a sandbox, one per session, whose only two exits lead to the gateway: tool calls to its agent door and model calls to its model door. The gateway checks each tool call in nine steps, writes the intent to the ledger before it sends anything, sends it once to the outside system with a credential from its vault, and records the receipt. Model calls are held to the session's policy and sent on to the model provider over TLS 1.3 with the key added by the gateway. The operator approves calls and the session runner makes and takes down sealed sessions through the operator door. Everything is stored in one SQLite file: the ledger, the record of events, sessions and counts, model use and memos. After the fact, the record can be checked and exported to the dashboard, and the program evaluate decides whether a new agent version may be deployed.</desc>
+<defs>
+<marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fe0"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8250df"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6e7781"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a7f37"/></marker>
+</defs>
+<rect x="0.75" y="0.75" width="1198.5" height="1058.5" rx="16" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="32" y="46" font-size="24" font-weight="bold" fill="#1f2328" text-anchor="start">How Zunde fits together</text>
+<text x="32" y="72" font-size="14" font-weight="normal" fill="#59636e" text-anchor="start">An agent runs sealed in a sandbox. Its only two ways out lead to the gateway, which checks every call, writes it down, and sends it at most once.</text>
+<text x="32" y="106" font-size="11" font-weight="bold" fill="#59636e" text-anchor="start">UNTRUSTED: ONE SANDBOX PER SESSION</text>
+<text x="408" y="106" font-size="11" font-weight="bold" fill="#59636e" text-anchor="start">TRUSTED: THE GATEWAY</text>
+<text x="896" y="106" font-size="11" font-weight="bold" fill="#59636e" text-anchor="start">OUTSIDE, AND WHO RUNS IT</text>
+<rect x="32" y="118" width="260" height="580" rx="10" fill="#fff8e5" stroke="#b7862b" stroke-width="1.5"/>
+<text x="48" y="146" font-size="18" font-weight="bold" fill="#1f2328" text-anchor="start">Sandbox</text>
+<text x="48" y="166" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">OpenShell, made from a session</text>
+<text x="48" y="182" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">image that Podman builds</text>
+<rect x="48" y="198" width="228" height="312" rx="8" fill="#ffffff" stroke="#e3c66d" stroke-width="1.5"/>
+<text x="62" y="222" font-size="14" font-weight="bold" fill="#1f2328" text-anchor="start">Harness</text>
+<text x="62" y="241" font-size="12.5" font-weight="normal" fill="#1f2328" text-anchor="start">the Claude Agent SDK, or</text>
+<text x="62" y="257" font-size="12.5" font-weight="normal" fill="#1f2328" text-anchor="start">the Vercel AI SDK</text>
+<rect x="60" y="312" width="204" height="120" rx="6" fill="#fffdf6" stroke="#e3c66d" stroke-width="1.5"/>
+<text x="72" y="334" font-size="13.5" text-anchor="start"><tspan font-weight="bold" fill="#1f2328">Adapter</tspan><tspan dx="8" font-weight="normal" fill="#59636e">TypeScript</tspan></text>
+<text x="72" y="354" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">starts the harness on a</text>
+<text x="72" y="370" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">hardened baseline: its only</text>
+<text x="72" y="386" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">tools are the gateway's</text>
+<text x="72" y="402" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">decides nothing</text>
+<text x="72" y="418" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">prints reports, kept as claims</text>
+<text x="62" y="462" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">task on standard input,</text>
+<text x="62" y="478" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">reports on standard output</text>
+<circle cx="54" cy="530" r="2.5" fill="#b7862b"/>
+<text x="62" y="534" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">Holds placeholders only:</text>
+<text x="62" y="550" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">never a token, never a key</text>
+<circle cx="54" cy="568" r="2.5" fill="#b7862b"/>
+<text x="62" y="572" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">Writes only to its working</text>
+<text x="62" y="588" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">folder and /tmp</text>
+<circle cx="54" cy="606" r="2.5" fill="#b7862b"/>
+<text x="62" y="610" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">Trusted with nothing, the</text>
+<text x="62" y="626" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">adapter included</text>
+<circle cx="54" cy="644" r="2.5" fill="#b7862b"/>
+<text x="62" y="648" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">Taken down with its session</text>
+<rect x="286" y="280" width="12" height="22" rx="3" fill="#fff8e5" stroke="#b7862b" stroke-width="1.5"/>
+<rect x="286" y="471" width="12" height="22" rx="3" fill="#fff8e5" stroke="#b7862b" stroke-width="1.5"/>
+<path d="M276,291 L418,291" fill="none" stroke="#2f6fe0" stroke-width="2" marker-end="url(#a-blue)"/>
+<text x="350" y="283" font-size="11.5" font-weight="bold" fill="#2f6fe0" text-anchor="middle">gateway exit</text>
+<text x="350" y="306" font-size="10.5" font-weight="normal" fill="#2f6fe0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">POST /mcp</text>
+<path d="M276,482 L418,482" fill="none" stroke="#8250df" stroke-width="2" marker-end="url(#a-purple)"/>
+<text x="350" y="474" font-size="11.5" font-weight="bold" fill="#8250df" text-anchor="middle">model exit</text>
+<text x="350" y="497" font-size="10" font-weight="normal" fill="#8250df" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">POST /v1/messages</text>
+<text x="350" y="368" font-size="10.5" font-weight="normal" fill="#59636e" text-anchor="middle" font-style="italic">Each exit swaps the</text>
+<text x="350" y="382" font-size="10.5" font-weight="normal" fill="#59636e" text-anchor="middle" font-style="italic">placeholder for the</text>
+<text x="350" y="396" font-size="10.5" font-weight="normal" fill="#59636e" text-anchor="middle" font-style="italic">session's token, at</text>
+<text x="350" y="410" font-size="10.5" font-weight="normal" fill="#59636e" text-anchor="middle" font-style="italic">the sandbox's edge</text>
+<rect x="408" y="118" width="416" height="580" rx="10" fill="#eef4ff" stroke="#2f6fe0" stroke-width="1.5"/>
+<text x="424" y="146" font-size="18" font-weight="bold" fill="#1f2328" text-anchor="start">Gateway</text>
+<text x="808" y="146" font-size="12" font-weight="normal" fill="#59636e" text-anchor="end">Rust, plain threads</text>
+<text x="424" y="166" font-size="12.5" font-weight="normal" fill="#59636e" text-anchor="start">The only door out. Trusts nothing that arrives from a sandbox.</text>
+<rect x="420" y="180" width="392" height="222" rx="8" fill="#ffffff" stroke="#9db8ee" stroke-width="1.5"/>
+<text x="434" y="202" font-size="13.5" text-anchor="start"><tspan font-weight="bold" fill="#1f2328">Agent door</tspan><tspan dx="8" font-weight="normal" fill="#59636e">127.0.0.1, MCP: tools/list, tools/call</tspan></text>
+<circle cx="446" cy="220.5" r="8" fill="#2f6fe0"/>
+<text x="446" y="224.5" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+<text x="461" y="225" font-size="12.5" font-weight="normal" fill="#1f2328" text-anchor="start">Count the call</text>
+<circle cx="446" cy="238.5" r="8" fill="#2f6fe0"/>
+<text x="446" y="242.5" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+<text x="461" y="243" font-size="12.5" font-weight="normal" fill="#1f2328" text-anchor="start">The tool is listed; the arguments fit its contract</text>
+<circle cx="446" cy="256.5" r="8" fill="#2f6fe0"/>
+<text x="446" y="260.5" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+<text x="461" y="261" font-size="12.5" font-weight="normal" fill="#1f2328" text-anchor="start">Work out the operation key</text>
+<circle cx="446" cy="274.5" r="8" fill="#2f6fe0"/>
+<text x="446" y="278.5" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+<text x="461" y="279" font-size="12.5" font-weight="normal" fill="#1f2328" text-anchor="start">Policy: allowed, needs approval, or denied</text>
+<circle cx="446" cy="292.5" r="8" fill="#2f6fe0"/>
+<text x="446" y="296.5" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+<text x="461" y="297" font-size="12.5" font-weight="normal" fill="#1f2328" text-anchor="start">Asked before? One call at a time per operation</text>
+<circle cx="446" cy="310.5" r="8" fill="#2f6fe0"/>
+<text x="446" y="314.5" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">6</text>
+<text x="461" y="315" font-size="12.5" font-weight="normal" fill="#1f2328" text-anchor="start">Wait for the operator's yes, if the policy asks</text>
+<circle cx="446" cy="328.5" r="8" fill="#2f6fe0"/>
+<text x="446" y="332.5" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">7</text>
+<text x="461" y="333" font-size="12.5" font-weight="normal" fill="#1f2328" text-anchor="start">Write the intent, durably, within the session's caps</text>
+<circle cx="446" cy="346.5" r="8" fill="#2f6fe0"/>
+<text x="446" y="350.5" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">8</text>
+<text x="461" y="351" font-size="12.5" font-weight="normal" fill="#1f2328" text-anchor="start">Send it once, with the credential from the vault</text>
+<circle cx="446" cy="364.5" r="8" fill="#2f6fe0"/>
+<text x="446" y="368.5" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">9</text>
+<text x="461" y="369" font-size="12.5" font-weight="normal" fill="#1f2328" text-anchor="start">Record the receipt</text>
+<text x="434" y="390" font-size="11.5" font-weight="normal" fill="#59636e" text-anchor="start" font-style="italic">No receipt means unresolved: never failed, never done.</text>
+<rect x="420" y="412" width="392" height="140" rx="8" fill="#ffffff" stroke="#c6b0f0" stroke-width="1.5"/>
+<text x="434" y="434" font-size="13.5" text-anchor="start"><tspan font-weight="bold" fill="#1f2328">Model door</tspan><tspan dx="8" font-weight="normal" fill="#59636e">127.0.0.1, POST /v1/messages</tspan></text>
+<circle cx="446" cy="451.5" r="8" fill="#8250df"/>
+<text x="446" y="455.5" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+<text x="461" y="456" font-size="12.5" font-weight="normal" fill="#1f2328" text-anchor="start">The session, from its token</text>
+<circle cx="446" cy="468.5" r="8" fill="#8250df"/>
+<text x="446" y="472.5" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+<text x="461" y="473" font-size="12.5" font-weight="normal" fill="#1f2328" text-anchor="start">Held to the session's model rule</text>
+<circle cx="446" cy="485.5" r="8" fill="#8250df"/>
+<text x="446" y="489.5" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+<text x="461" y="490" font-size="12.5" font-weight="normal" fill="#1f2328" text-anchor="start">Counted, and its room reserved</text>
+<circle cx="446" cy="502.5" r="8" fill="#8250df"/>
+<text x="446" y="506.5" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+<text x="461" y="507" font-size="12.5" font-weight="normal" fill="#1f2328" text-anchor="start">Sent on, with the model key added here</text>
+<circle cx="446" cy="519.5" r="8" fill="#8250df"/>
+<text x="446" y="523.5" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+<text x="461" y="524" font-size="12.5" font-weight="normal" fill="#1f2328" text-anchor="start">Reply passed back; one holding the key is cut off</text>
+<circle cx="446" cy="536.5" r="8" fill="#8250df"/>
+<text x="446" y="540.5" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">6</text>
+<text x="461" y="541" font-size="12.5" font-weight="normal" fill="#1f2328" text-anchor="start">What it used is counted</text>
+<rect x="420" y="562" width="392" height="50" rx="8" fill="#ffffff" stroke="#afb8c1" stroke-width="1.5"/>
+<text x="434" y="582" font-size="13.5" text-anchor="start"><tspan font-weight="bold" fill="#1f2328">Operator door</tspan><tspan dx="8" font-weight="normal" fill="#59636e">a Unix socket only its owner can use</tspan></text>
+<text x="434" y="601" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">sessions, approvals, resolutions, events handed in</text>
+<rect x="420" y="622" width="124" height="62" rx="6" fill="#f6f8fa" stroke="#afb8c1" stroke-width="1"/>
+<text x="432" y="641" font-size="13" font-weight="bold" fill="#1f2328" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">core</text>
+<text x="432" y="657" font-size="11.5" font-weight="normal" fill="#1f2328" text-anchor="start">every decision;</text>
+<text x="432" y="672" font-size="11.5" font-weight="normal" fill="#1f2328" text-anchor="start">no I/O, no clock</text>
+<rect x="554" y="622" width="124" height="62" rx="6" fill="#f6f8fa" stroke="#afb8c1" stroke-width="1"/>
+<text x="566" y="641" font-size="13" font-weight="bold" fill="#1f2328" text-anchor="start">vault</text>
+<text x="566" y="657" font-size="11.5" font-weight="normal" fill="#1f2328" text-anchor="start">credentials and</text>
+<text x="566" y="672" font-size="11.5" font-weight="normal" fill="#1f2328" text-anchor="start">the model key</text>
+<rect x="688" y="622" width="124" height="62" rx="6" fill="#f6f8fa" stroke="#afb8c1" stroke-width="1"/>
+<text x="700" y="641" font-size="13" font-weight="bold" fill="#1f2328" text-anchor="start">own tools</text>
+<text x="700" y="657" font-size="11.5" font-weight="normal" fill="#1f2328" text-anchor="start">remember, recall,</text>
+<text x="700" y="672" font-size="11.5" font-weight="normal" fill="#1f2328" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">session_status</text>
+<rect x="896" y="180" width="272" height="222" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5"/>
+<text x="912" y="206" font-size="16" font-weight="bold" fill="#1f2328" text-anchor="start">Outside systems</text>
+<text x="912" y="225" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">such as payments and orders</text>
+<text x="912" y="248" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">Each tool is declared by a tool</text>
+<text x="912" y="264" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">contract, in JSON</text>
+<text x="912" y="296" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">The credential is added to each</text>
+<text x="912" y="312" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">request, from the vault</text>
+<text x="912" y="344" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">An answer marked untrusted flags</text>
+<text x="912" y="360" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">the session before it is handed over</text>
+<text x="912" y="386" font-size="11.5" font-weight="normal" fill="#59636e" text-anchor="start" font-style="italic">For now: fakes on this machine only</text>
+<path d="M812,351 L894,351" fill="none" stroke="#2f6fe0" stroke-width="2" marker-end="url(#a-blue)"/>
+<text x="853" y="343" font-size="10.5" font-weight="normal" fill="#2f6fe0" text-anchor="middle">the call,</text>
+<text x="853" y="366" font-size="10.5" font-weight="normal" fill="#2f6fe0" text-anchor="middle">once</text>
+<rect x="896" y="412" width="272" height="140" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5"/>
+<text x="912" y="438" font-size="16" font-weight="bold" fill="#1f2328" text-anchor="start">Model provider</text>
+<text x="912" y="457" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">named in the model provider file</text>
+<text x="912" y="480" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">TLS 1.3 only, with a post-quantum</text>
+<text x="912" y="496" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">key exchange (X25519MLKEM768)</text>
+<text x="912" y="528" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">The one thing the gateway reaches</text>
+<text x="912" y="544" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">beyond this machine</text>
+<path d="M812,499 L894,499" fill="none" stroke="#8250df" stroke-width="2" marker-end="url(#a-purple)"/>
+<text x="853" y="491" font-size="10.5" font-weight="normal" fill="#8250df" text-anchor="middle">TLS 1.3</text>
+<rect x="896" y="562" width="272" height="136" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5"/>
+<text x="912" y="588" font-size="16" text-anchor="start"><tspan font-weight="bold" fill="#1f2328">Operator</tspan><tspan dx="8" font-weight="normal" fill="#59636e">a person</tspan></text>
+<text x="912" y="608" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">Writes the policy, the tool contracts,</text>
+<text x="912" y="624" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">the vault and the model provider file</text>
+<text x="912" y="656" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">Answers each request for approval:</text>
+<text x="912" y="673" font-size="11" font-weight="normal" fill="#1f2328" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">gateway approve | deny | resolve</text>
+<path d="M894,589 L814,589" fill="none" stroke="#6e7781" stroke-width="2" marker-end="url(#a-grey)"/>
+<text x="853" y="581" font-size="10.5" font-weight="normal" fill="#6e7781" text-anchor="middle">approvals</text>
+<path d="M894,646 L826,646" fill="none" stroke="#6e7781" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a-grey)"/>
+<text x="858" y="664" font-size="10" font-weight="normal" fill="#6e7781" text-anchor="middle">files, read</text>
+<text x="858" y="677" font-size="10" font-weight="normal" fill="#6e7781" text-anchor="middle">at start</text>
+<rect x="32" y="734" width="260" height="128" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5"/>
+<text x="48" y="758" font-size="15" font-weight="bold" fill="#1f2328" text-anchor="start">Session runner</text>
+<text x="48" y="776" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">the operator's program, on the host</text>
+<text x="48" y="798" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">makes the session, seals the sandbox,</text>
+<text x="48" y="814" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">checks the policy it really enforces,</text>
+<text x="48" y="830" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">runs the command, hands in events,</text>
+<text x="48" y="846" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">takes it all down, however it ends</text>
+<path d="M120,732 L120,700" fill="none" stroke="#6e7781" stroke-width="2" marker-end="url(#a-grey)"/>
+<text x="128" y="721" font-size="10.5" font-weight="normal" fill="#6e7781" text-anchor="start">makes, checks, deletes</text>
+<path d="M292,790 L360,790 L360,600 L418,600" fill="none" stroke="#6e7781" stroke-width="2" marker-end="url(#a-grey)"/>
+<text x="366" y="714" font-size="10.5" font-weight="normal" fill="#6e7781" text-anchor="start">a session,</text>
+<text x="366" y="727" font-size="10.5" font-weight="normal" fill="#6e7781" text-anchor="start">events</text>
+<rect x="32" y="878" width="260" height="110" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5"/>
+<text x="48" y="902" font-size="15" text-anchor="start"><tspan font-weight="bold" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">agent</tspan><tspan dx="8" font-weight="normal" fill="#59636e">for the developer</tspan></text>
+<text x="48" y="922" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">new, check, test, deploy,</text>
+<text x="48" y="938" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">versions, roll-back, run</text>
+<text x="48" y="960" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">each test: a sealed session, judged</text>
+<text x="48" y="976" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">by what the fakes and gateway saw</text>
+<path d="M162,876 L162,864" fill="none" stroke="#6e7781" stroke-width="2" marker-end="url(#a-grey)"/>
+<rect x="408" y="734" width="416" height="260" rx="10" fill="#effaf2" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="424" y="760" font-size="18" font-weight="bold" fill="#1f2328" text-anchor="start">Store</text>
+<text x="808" y="760" font-size="12" font-weight="normal" fill="#59636e" text-anchor="end">one SQLite file, on ext4, xfs or btrfs</text>
+<text x="424" y="780" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">On disk before the gateway goes on. Ledger and record are only added to.</text>
+<path d="M616,700 L616,732" fill="none" stroke="#1a7f37" stroke-width="2" marker-end="url(#a-green)"/>
+<text x="624" y="721" font-size="10.5" font-weight="normal" fill="#1a7f37" text-anchor="start">intents, receipts, events</text>
+<rect x="420" y="794" width="190" height="90" rx="6" fill="#ffffff" stroke="#9bd3ad" stroke-width="1"/>
+<text x="432" y="816" font-size="13.5" font-weight="bold" fill="#1f2328" text-anchor="start">Ledger</text>
+<text x="432" y="835" font-size="11.5" font-weight="normal" fill="#1f2328" text-anchor="start">intents, receipts and</text>
+<text x="432" y="851" font-size="11.5" font-weight="normal" fill="#1f2328" text-anchor="start">resolutions; one intent</text>
+<text x="432" y="867" font-size="11.5" font-weight="normal" fill="#1f2328" text-anchor="start">per attempt; hash-chained</text>
+<rect x="622" y="794" width="190" height="90" rx="6" fill="#ffffff" stroke="#9bd3ad" stroke-width="1"/>
+<text x="634" y="816" font-size="13.5" font-weight="bold" fill="#1f2328" text-anchor="start">Record</text>
+<text x="634" y="835" font-size="11.5" font-weight="normal" fill="#1f2328" text-anchor="start">every event, hash-chained;</text>
+<text x="634" y="851" font-size="11.5" font-weight="normal" fill="#1f2328" text-anchor="start">only the gateway writes it;</text>
+<text x="634" y="867" font-size="11.5" font-weight="normal" fill="#1f2328" text-anchor="start">a sandbox's words: claims</text>
+<rect x="420" y="892" width="190" height="90" rx="6" fill="#ffffff" stroke="#9bd3ad" stroke-width="1"/>
+<text x="432" y="914" font-size="13.5" font-weight="bold" fill="#1f2328" text-anchor="start">Sessions</text>
+<text x="432" y="933" font-size="11.5" font-weight="normal" fill="#1f2328" text-anchor="start">token hashes, never tokens;</text>
+<text x="432" y="949" font-size="11.5" font-weight="normal" fill="#1f2328" text-anchor="start">counts of calls and reads;</text>
+<text x="432" y="965" font-size="11.5" font-weight="normal" fill="#1f2328" text-anchor="start">untrusted-content flags</text>
+<rect x="622" y="892" width="190" height="90" rx="6" fill="#ffffff" stroke="#9bd3ad" stroke-width="1"/>
+<text x="634" y="914" font-size="13.5" font-weight="bold" fill="#1f2328" text-anchor="start">Model use and memos</text>
+<text x="634" y="933" font-size="11.5" font-weight="normal" fill="#1f2328" text-anchor="start">room reserved per call;</text>
+<text x="634" y="949" font-size="11.5" font-weight="normal" fill="#1f2328" text-anchor="start">memos for remember</text>
+<text x="634" y="965" font-size="11.5" font-weight="normal" fill="#1f2328" text-anchor="start">and recall</text>
+<rect x="896" y="734" width="272" height="260" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5"/>
+<text x="912" y="760" font-size="16" font-weight="bold" fill="#1f2328" text-anchor="start">After the fact</text>
+<text x="912" y="778" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">reading what was written down</text>
+<text x="912" y="802" font-size="11.5" font-weight="bold" fill="#1f2328" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">gateway check-record</text>
+<text x="912" y="818" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">both chains, checked end to end</text>
+<text x="912" y="842" font-size="11.5" font-weight="bold" fill="#1f2328" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">export-record → dashboard</text>
+<text x="912" y="858" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">the numbers, each with what it was</text>
+<text x="912" y="874" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">counted from, and an exact interval</text>
+<text x="912" y="898" font-size="11.5" font-weight="bold" fill="#1f2328" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">agent test --set → evaluate</text>
+<text x="912" y="914" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">runs compared in pairs, task by task;</text>
+<text x="912" y="930" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">the release gate: promote or hold_back</text>
+<text x="912" y="954" font-size="11.5" font-weight="bold" fill="#1f2328" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">agent deploy</text>
+<text x="912" y="970" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">on the gate's yes, or with a reason</text>
+<path d="M824,864 L894,864" fill="none" stroke="#1a7f37" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a-green)"/>
+<text x="858" y="856" font-size="10.5" font-weight="normal" fill="#1a7f37" text-anchor="middle">export</text>
+<path d="M32,1024 L66,1024" fill="none" stroke="#2f6fe0" stroke-width="2" marker-end="url(#a-blue)"/>
+<text x="74" y="1028" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">tool call</text>
+<path d="M171,1024 L205,1024" fill="none" stroke="#8250df" stroke-width="2" marker-end="url(#a-purple)"/>
+<text x="213" y="1028" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">model call</text>
+<path d="M317,1024 L351,1024" fill="none" stroke="#6e7781" stroke-width="2" marker-end="url(#a-grey)"/>
+<text x="359" y="1028" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">the operator's side</text>
+<path d="M526,1024 L560,1024" fill="none" stroke="#1a7f37" stroke-width="2" marker-end="url(#a-green)"/>
+<text x="568" y="1028" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">written down</text>
+<text x="1168" y="1028" font-size="12" font-weight="normal" fill="#59636e" text-anchor="end">Each folder's README says more: crates/, adapters/, sandbox/, contracts/</text>
+</svg>

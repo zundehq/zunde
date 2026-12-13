@@ -6,6 +6,8 @@ Not yet released: the formats and the commands may still change. Website: [zunde
 
 ## How it works
 
+![How Zunde fits together: the sandbox and its two exits, the gateway's agent, model and operator doors with the steps of a tool call and a model call, the outside systems and the model provider, the operator and the session runner, the store, and what reads the record after the fact](assets/architecture.svg)
+
 1. An agent runs in a sandbox with two exits only, and both lead to the gateway: one for its tool calls, one for its model calls. A sandbox is made for one session and taken down with it.
 2. The gateway is the only door to the outside world, the model included. It enforces every rule on its own side and trusts nothing inside the sandbox, including the platform's own adapter.
 3. Before the gateway sends anything outside, it records the intent. Afterwards it records the receipt. No receipt means unresolved, never failed or done.
