@@ -1,0 +1,37 @@
+{
+  "contract_version": 1,
+  "name": "refund_order",
+  "description": "Refunds one order, in part or in full. The amount is in the smallest unit of the currency: 2500 is 25.00.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "order_id": {
+        "type": "string",
+        "description": "The order's identifier, as printed on it.",
+        "minLength": 1,
+        "maxLength": 24,
+        "pattern": "^[A-Z0-9-]*$"
+      },
+      "amount_minor": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000000
+      },
+      "currency": {
+        "type": "string",
+        "enum": ["EUR", "USD"]
+      }
+    },
+    "required": ["order_id", "amount_minor", "currency"],
+    "additionalProperties": false
+  },
+  "effect": true,
+  "untrusted_content": false,
+  "scope": "session",
+  "connector": {
+    "kind": "http",
+    "send": "http://127.0.0.1:8801/send/refund_order",
+    "verify": "http://127.0.0.1:8801/verify/refund_order",
+    "credential": "payments"
+  }
+}

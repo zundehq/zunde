@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "at": {"host": "api.anthropic.com"},
+  "credential": "model_key",
+  "api_version": "2023-06-01",
+  "beta_features": [
+    "claude-code-20250219",
+    "context-management-2025-06-27",
+    "effort-2025-11-24",
+    "interleaved-thinking-2025-05-14",
+    "mid-conversation-tool-changes-2026-07-01",
+    "per-turn-control-2026-07-01",
+    "structured-outputs-2025-11-13",
+    "thinking-display-updates-2026-08-18",
+    "thinking-token-count-2026-05-13"
+  ]
+}

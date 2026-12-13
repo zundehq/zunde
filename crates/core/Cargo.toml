@@ -1,0 +1,15 @@
+[package]
+name = "platform-core"
+version = "0.0.0"
+description = "The platform's decisions: given a tool call and the current state, what must happen. No input or output of its own."
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+
+[lints]
+workspace = true

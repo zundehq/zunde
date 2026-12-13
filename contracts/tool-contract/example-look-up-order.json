@@ -1,0 +1,26 @@
+{
+  "contract_version": 1,
+  "name": "look_up_order",
+  "description": "Says what is known of one order: its amount, its currency and whether it has been paid. It changes nothing.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "order_id": {
+        "type": "string",
+        "description": "The order's identifier, as printed on it.",
+        "minLength": 1,
+        "maxLength": 24,
+        "pattern": "^[A-Z0-9-]*$"
+      }
+    },
+    "required": ["order_id"],
+    "additionalProperties": false
+  },
+  "effect": false,
+  "untrusted_content": false,
+  "connector": {
+    "kind": "http",
+    "read": "http://127.0.0.1:8801/read/look_up_order",
+    "credential": "payments"
+  }
+}

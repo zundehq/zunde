@@ -1,0 +1,38 @@
+# What `cargo deny check` enforces on every check run. The rules these
+# settings carry out are in docs/dependencies.md.
+
+[graph]
+# Judge every package the lock file names, for every operating system and
+# with every feature, not only the ones built on this machine.
+all-features = true
+
+[advisories]
+# A known vulnerability in any locked package fails the check. So does a
+# version its authors have withdrawn, and a package nobody maintains.
+yanked = "deny"
+unmaintained = "all"
+
+[licenses]
+# Licences a locked package may carry. Anything else fails the check and is
+# looked at by a person before it is added here. ISC and BSD-3-Clause since
+# 5 December 2026, for the TLS packages of the model door: the owner agreed
+# to those two that day.
+allow = ["MIT", "Apache-2.0", "Unicode-3.0", "Zlib", "ISC", "BSD-3-Clause"]
+confidence-threshold = 0.93
+
+[licenses.private]
+# The platform's own packages are not published; their licence is the
+# repository's.
+ignore = true
+
+[bans]
+# One version of each library, and no dependency written as "any version".
+multiple-versions = "deny"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+# Libraries come from the public registry and from nowhere else.
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

@@ -1,0 +1,63 @@
+# Provider profile: the model exit of one sealed session.
+#
+# The session runner fills in the profile's name and the port of the
+# gateway's model door, the two words in braces, and stores a provider of
+# this profile for each session, holding that session's token. Attached to a
+# sandbox, the provider:
+#   - opens the gateway's model door for one request only, the model call,
+#     to the one program under `binaries` and to whatever that program
+#     starts;
+#   - gives the sandbox a placeholder in ANTHROPIC_API_KEY, where an
+#     adapter or its harness looks for a key. It is never the model key,
+#     which no sandbox's edge holds, and never the token;
+#   - swaps the placeholder for the session's token at the sandbox's edge,
+#     only in the x-api-key header of a request to this address.
+#
+# So a model call arrives at the gateway under the session's name, and the
+# gateway decides whether it is sent on to the model's provider
+# (contracts/model-provider.md). No address of the provider's is opened.
+#
+# The program named is `node`, as at the gateway exit. An adapter runs under
+# it, and its harness makes its model calls from it or from a program it
+# starts. So the exit is open to every program that `node` starts, and in an
+# agent's session that is every program. That is meant: the rule is no guard
+# on which program makes a model call. The gateway's model door holds each
+# call to its session's policy, whichever program sent it
+# (docs/decisions/0044-the-model-exit-names-node.md).
+#
+# `enforcement: enforce` is not the default. Without it the rule below is
+# only logged.
+#
+# The profile is not marked as a provider of inference. What it holds is a
+# session's token for the gateway, as the agent door's profile does, and
+# the sandbox runtime swaps it in the same.
+
+id: {profile}
+display_name: Model door session
+description: One session's token for the model door of the platform's gateway
+category: data
+inference_capable: false
+
+credentials:
+  - name: api_key
+    description: The session token, attached at the sandbox's edge
+    env_vars: [ANTHROPIC_API_KEY]
+    required: true
+    auth_style: header
+    header_name: x-api-key
+
+discovery:
+  credentials: [api_key]
+
+endpoints:
+  - host: host.openshell.internal
+    port: {port}
+    protocol: rest
+    enforcement: enforce
+    rules:
+      - allow:
+          method: POST
+          path: /v1/messages
+
+binaries:
+  - /usr/local/bin/node

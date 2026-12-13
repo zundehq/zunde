@@ -1,0 +1,4 @@
+{"at":1796256000000,"count":1,"event":"requests_rejected","reason":"no_valid_session_token","since":1796255999600,"source":"gateway","standing":"observed","version":1}
+{"at":1796256001000,"count":5120,"event":"requests_rejected","reason":"not_readable","since":1796255999010,"source":"gateway","standing":"observed","version":1}
+{"at":1796256002000,"count":37,"event":"requests_rejected","reason":"out_of_calls","since":1796256001040,"source":"gateway","standing":"observed","version":1}
+{"at":1796256003000,"count":12,"event":"requests_rejected","reason":"model_call_no_room","since":1796256002100,"source":"gateway","standing":"observed","version":1}

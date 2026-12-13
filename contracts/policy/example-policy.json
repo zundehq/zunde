@@ -1,0 +1,58 @@
+{
+  "policy_version": 1,
+  "policies": {
+    "clerk": {
+      "calls_in_all": 2000,
+      "model": {
+        "models": ["claude-opus-5-5"],
+        "calls": 200,
+        "most_tokens_a_reply": 16000,
+        "tokens_out_in_all": 400000,
+        "most_tokens_in_a_call": 200000,
+        "tokens_in_in_all": 6000000
+      },
+      "tools": {
+        "look_up_order": {
+          "rule": "allowed",
+          "session_caps": {"calls": 200},
+          "after_untrusted_content": "allow"
+        },
+        "read_order_note": {
+          "rule": "allowed",
+          "session_caps": {"calls": 50},
+          "after_untrusted_content": "allow"
+        },
+        "pay_order": {
+          "rule": "allowed",
+          "limits": [
+            {"argument": "amount_minor", "needs_approval_above": 10000, "forbidden_above": 500000}
+          ],
+          "session_caps": {
+            "calls": 20,
+            "totals": [
+              {"argument": "amount_minor", "at_most": 1000000}
+            ]
+          },
+          "after_untrusted_content": "ask"
+        },
+        "refund_order": {
+          "rule": "needs_approval",
+          "limits": [
+            {"argument": "amount_minor", "forbidden_above": 20000}
+          ],
+          "after_untrusted_content": "deny"
+        }
+      }
+    },
+    "reader": {
+      "calls_in_all": 500,
+      "tools": {
+        "look_up_order": {"rule": "allowed"}
+      }
+    },
+    "closed": {
+      "calls_in_all": 1,
+      "tools": {}
+    }
+  }
+}

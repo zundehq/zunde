@@ -1,0 +1,5 @@
+# The compiler every build uses. Changed on purpose, never by accident.
+[toolchain]
+channel = "1.100.1"
+components = ["clippy", "rustfmt"]
+profile = "minimal"

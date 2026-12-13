@@ -1,0 +1,16 @@
+[package]
+name = "platform-stats"
+version = "0.0.0"
+description = "The numbers a person is shown: what was counted, of how many, how far the count can be trusted, and what was not there to count."
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# A library only. It counts and does no input or output: the program
+# `dashboard` reads the files and shows what this library said.
+[dependencies]
+platform-core.workspace = true
+platform-evaluation.workspace = true
+
+[lints]
+workspace = true

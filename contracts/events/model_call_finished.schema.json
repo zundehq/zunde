@@ -1,0 +1,117 @@
+{
+  "type": "object",
+  "description": "A model call that the model door had leave to send on has ended and was counted. Written together with the count, in one step. `tokens_out` and `tokens_in` are what the call counts as against its session's caps: what the reply said the call used, and for whatever the reply did not say, the most the call could have used, which it had reserved. A call of which nothing left the gateway counts as nothing, and so does one the provider refused with a status that is no success. A request the model door refused is no model call and has no event of its own: such requests are counted in `requests_rejected`. A call whose count could not be written has no event either, and stays at what it reserved. Event format version 1.",
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1
+    },
+    "event": {
+      "type": "string",
+      "enum": [
+        "model_call_finished"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "gateway"
+      ]
+    },
+    "standing": {
+      "type": "string",
+      "enum": [
+        "observed"
+      ]
+    },
+    "at": {
+      "type": "integer",
+      "description": "When the gateway recorded the event, in milliseconds since 1970.",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "tenant": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9_-]*$"
+    },
+    "session": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 32,
+      "pattern": "^[a-f0-9]*$"
+    },
+    "call": {
+      "type": "integer",
+      "description": "Which of the session's model calls it was: 1 for the first.",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "model": {
+      "type": "string",
+      "description": "The model the call named. It is one the session's policy lists.",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^[A-Za-z0-9._-]*$"
+    },
+    "heard": {
+      "type": "string",
+      "description": "What was heard of the model's provider. `never_sent`: nothing of the call left the gateway. `nothing`: the call left, or may have, and no reply began that the gateway takes: none at all, or one whose first lines it refuses, and then no status is given. `reply`: a reply began, with the status given in `status`.",
+      "enum": [
+        "never_sent",
+        "nothing",
+        "reply"
+      ]
+    },
+    "status": {
+      "type": "integer",
+      "description": "The status of the provider's reply. Given when `heard` is `reply`, and only then.",
+      "minimum": 200,
+      "maximum": 599
+    },
+    "cut_off": {
+      "type": "string",
+      "description": "Why the reply was not passed back to its end. Left out when it was. `provider_not_reached`: the provider could not be reached, or the gateway holds no key for it. `provider_broke`: the reply was not one the gateway passes on, or the connection broke, or the provider fell silent. `session_over`: the session's time ran out or the operator ended it, or the gateway could not find out whether it still runs and so took it for over. `key_in_reply`: the model's key was in the reply. `caller_gone`: the sandbox went away or took nothing more.",
+      "enum": [
+        "provider_not_reached",
+        "provider_broke",
+        "session_over",
+        "key_in_reply",
+        "caller_gone"
+      ]
+    },
+    "tokens_out": {
+      "type": "integer",
+      "description": "The tokens of the reply that the call counts as.",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "tokens_in": {
+      "type": "integer",
+      "description": "The tokens taken in that the call counts as.",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "more_in_than_one_call_can_take": {
+      "type": "boolean",
+      "description": "The reply said the call took in more than the session's policy says one call can (`most_tokens_in_a_call`). The cap on the tokens in may then have been passed: the number in the policy was too small. Only ever true. Left out otherwise."
+    }
+  },
+  "required": [
+    "version",
+    "event",
+    "source",
+    "standing",
+    "at",
+    "tenant",
+    "session",
+    "call",
+    "model",
+    "heard",
+    "tokens_out",
+    "tokens_in"
+  ],
+  "additionalProperties": false
+}

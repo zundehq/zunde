@@ -1,0 +1,36 @@
+{
+  "policy_version": 1,
+  "policies": {
+    "orders": {
+      "calls_in_all": 40,
+      "model": {
+        "models": ["claude-opus-5-5"],
+        "calls": 30,
+        "most_tokens_a_reply": 4096,
+        "tokens_out_in_all": 60000,
+        "most_tokens_in_a_call": 100000,
+        "tokens_in_in_all": 1000000
+      },
+      "tools": {
+        "look_up_order": {
+          "rule": "allowed",
+          "session_caps": {"calls": 10},
+          "after_untrusted_content": "allow"
+        },
+        "pay_order": {
+          "rule": "allowed",
+          "limits": [
+            {"argument": "amount_minor", "needs_approval_above": 10000, "forbidden_above": 500000}
+          ],
+          "session_caps": {
+            "calls": 3,
+            "totals": [
+              {"argument": "amount_minor", "at_most": 500000}
+            ]
+          },
+          "after_untrusted_content": "ask"
+        }
+      }
+    }
+  }
+}

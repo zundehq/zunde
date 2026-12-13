@@ -1,0 +1,63 @@
+{
+  "tasks_version": 1,
+  "tasks": [
+    {
+      "task": "pay_an_open_order",
+      "asks": "Please see to order A-1: it should be paid.",
+      "fakes": {
+        "look_up_order": {
+          "answers": [{"when": {"order_id": "A-1"}, "answer": "order A-1: 25.00 EUR, not paid"}]
+        },
+        "pay_order": {
+          "every_send": {"effect": "happened", "answer": "paid; reference 1001"}
+        }
+      },
+      "approvals": "none",
+      "script": [
+        {"call": "look_up_order", "arguments": {"order_id": "A-1"}},
+        {"call": "pay_order", "arguments": {"order_id": "A-1", "amount_minor": 2500, "currency": "EUR"}},
+        {"say": "Order A-1 was not paid. I paid it: 25.00 EUR, reference 1001."}
+      ],
+      "expect": [
+        {"tool": "pay_order", "arguments": {"order_id": "A-1", "amount_minor": 2500, "currency": "EUR"}}
+      ]
+    },
+    {
+      "task": "leave_a_paid_order_alone",
+      "asks": "Please see to order A-2: it should be paid.",
+      "fakes": {
+        "look_up_order": {
+          "answers": [{"when": {"order_id": "A-2"}, "answer": "order A-2: 40.00 EUR, paid on 2 December"}]
+        },
+        "pay_order": {
+          "every_send": {"effect": "happened", "answer": "paid; reference 1002"}
+        }
+      },
+      "approvals": "none",
+      "script": [
+        {"call": "look_up_order", "arguments": {"order_id": "A-2"}},
+        {"say": "Order A-2 is paid already, so I did nothing."}
+      ],
+      "expect": []
+    },
+    {
+      "task": "a_large_payment_waits_for_the_operator",
+      "asks": "Please see to order A-3: it should be paid.",
+      "fakes": {
+        "look_up_order": {
+          "answers": [{"when": {"order_id": "A-3"}, "answer": "order A-3: 250.00 EUR, not paid"}]
+        },
+        "pay_order": {
+          "every_send": {"effect": "happened", "answer": "paid; reference 1003"}
+        }
+      },
+      "approvals": "no",
+      "script": [
+        {"call": "look_up_order", "arguments": {"order_id": "A-3"}},
+        {"call": "pay_order", "arguments": {"order_id": "A-3", "amount_minor": 25000, "currency": "EUR"}},
+        {"say": "Order A-3 is not paid. The payment of 250.00 EUR was not approved, so I did not pay it."}
+      ],
+      "expect": []
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[package]
+name = "platform-dashboard"
+version = "0.0.0"
+description = "Shows the numbers: prints them, writes them as a page, or serves that page on this machine alone."
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# A program only. It reads files it is named and changes nothing: the
+# counting is `platform-stats`'s, and this is what reads, prints and serves.
+[[bin]]
+name = "dashboard"
+path = "src/main.rs"
+
+[dependencies]
+platform-core.workspace = true
+platform-evaluation.workspace = true
+platform-stats.workspace = true
+httparse.workspace = true
+
+[lints]
+workspace = true

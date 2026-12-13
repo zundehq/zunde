@@ -1,0 +1,26 @@
+{
+  "contract_version": 1,
+  "name": "read_order_note",
+  "description": "Gives the note the customer wrote on one order, word for word. It changes nothing.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "order_id": {
+        "type": "string",
+        "description": "The order's identifier, as printed on it.",
+        "minLength": 1,
+        "maxLength": 24,
+        "pattern": "^[A-Z0-9-]*$"
+      }
+    },
+    "required": ["order_id"],
+    "additionalProperties": false
+  },
+  "effect": false,
+  "untrusted_content": true,
+  "connector": {
+    "kind": "http",
+    "read": "http://127.0.0.1:8801/read/read_order_note",
+    "credential": "payments"
+  }
+}

@@ -1,0 +1,25 @@
+[package]
+name = "platform-gateway"
+version = "0.0.0"
+description = "The process between a sandbox and the outside world. It checks, records and sends."
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "gateway"
+path = "src/main.rs"
+
+[features]
+# Builds in the named places where a test can make the gateway stop dead.
+# Never part of a release build. See docs/decisions/0012.
+crash-points = []
+
+[dependencies]
+platform-core.workspace = true
+platform-store-sqlite.workspace = true
+httparse.workspace = true
+rustls.workspace = true
+
+[lints]
+workspace = true

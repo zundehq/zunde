@@ -1,0 +1,37 @@
+{
+  "type": "object",
+  "description": "Requests to the agent door that were no session's tool call, and requests to the model door that were no session's model call, counted. One event a second for each reason, at most. Event format version 1.",
+  "properties": {
+    "version": {"type": "integer", "minimum": 1, "maximum": 1},
+    "event": {"type": "string", "enum": ["requests_rejected"]},
+    "source": {"type": "string", "enum": ["gateway"]},
+    "standing": {"type": "string", "enum": ["observed"]},
+    "at": {
+      "type": "integer",
+      "description": "When the gateway recorded the event, in milliseconds since 1970.",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "not_recorded_before": {
+      "type": "integer",
+      "description": "How many events of its own the gateway could not write since the last one it did write. Left out when there were none.",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "reason": {"type": "string", "enum": ["no_valid_session_token", "not_readable", "could_not_check", "out_of_calls", "model_call_not_readable", "model_call_without_session", "model_call_does_not_fit", "model_call_no_room"]},
+    "count": {
+      "type": "integer",
+      "description": "How many requests this event stands for.",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "since": {
+      "type": "integer",
+      "description": "When the first of them came.",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": ["version", "event", "source", "standing", "at", "reason", "count", "since"],
+  "additionalProperties": false
+}

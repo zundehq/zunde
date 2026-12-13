@@ -1,0 +1,38 @@
+{
+  "type": "object",
+  "description": "One line that a program in the sandbox printed, kept as text and cut to 4,096 bytes. It is a claim: nothing checked it, and nothing may be decided from it. Event format version 1.",
+  "properties": {
+    "version": {"type": "integer", "minimum": 1, "maximum": 1},
+    "event": {"type": "string", "enum": ["report"]},
+    "source": {"type": "string", "enum": ["sandbox_program"]},
+    "standing": {"type": "string", "enum": ["claimed"]},
+    "at": {
+      "type": "integer",
+      "description": "When the gateway recorded the event, in milliseconds since 1970.",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "tenant": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z0-9_-]*$"},
+    "session": {"type": "string", "minLength": 32, "maxLength": 32, "pattern": "^[a-f0-9]*$"},
+    "number": {
+      "type": "integer",
+      "description": "The source's own count of its events for this session, from 1. A jump is the number of its events that are not in the record.",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "seen_at": {
+      "type": "integer",
+      "description": "When the source saw it, by the source's own account.",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "text": {
+      "type": "string",
+      "description": "The line, as the program printed it.",
+      "minLength": 1,
+      "maxLength": 4096
+    }
+  },
+  "required": ["version", "event", "source", "standing", "at", "tenant", "session", "number", "seen_at", "text"],
+  "additionalProperties": false
+}

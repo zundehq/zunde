@@ -1,0 +1,2 @@
+{"at":1796256000000,"event":"command_over","exit_code":0,"how":"ran_to_its_end","number":1,"seen_at":1796255999880,"session":"0123456789abcdef0123456789abcdef","source":"session_runner","standing":"observed","tenant":"tenant-a","version":1}
+{"at":1796256001000,"event":"command_over","how":"time_was_up","number":2,"seen_at":1796256000880,"session":"0123456789abcdef0123456789abcdef","source":"session_runner","standing":"observed","tenant":"tenant-a","version":1}

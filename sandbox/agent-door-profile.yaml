@@ -1,0 +1,59 @@
+# Provider profile: the gateway exit of one sealed session.
+#
+# The session runner fills in the profile's name and the port of the
+# gateway's agent door, the two words in braces, and stores a provider of
+# this profile for each session, holding that session's token. Attached to
+# a sandbox, the provider:
+#   - opens the gateway's agent door, and nothing else, to the program under
+#     `binaries` and to whatever that program starts;
+#   - gives the sandbox a placeholder in PLATFORM_SESSION_TOKEN, never the
+#     token;
+#   - swaps the placeholder for the token at the sandbox's edge, only in the
+#     Authorization header of a request to this address.
+#
+# `enforcement: enforce` is not the default. Without it the rules below are
+# only logged.
+#
+# The rules name the methods of MCP the agent door speaks, and no tool: which
+# tools a session may call is the gateway's decision, made from the session's
+# policy, and is not repeated here.
+
+id: {profile}
+display_name: Tool gateway session
+description: One session's token for the platform's tool gateway
+category: data
+inference_capable: false
+
+credentials:
+  - name: session_token
+    description: The session token, attached at the sandbox's edge
+    env_vars: [PLATFORM_SESSION_TOKEN]
+    required: true
+    auth_style: bearer
+    header_name: authorization
+
+discovery:
+  credentials: [session_token]
+
+endpoints:
+  - host: host.openshell.internal
+    port: {port}
+    path: /mcp
+    protocol: mcp
+    enforcement: enforce
+    mcp:
+      versions: ["2025-11-25"]
+    rules:
+      - allow:
+          method: initialize
+      - allow:
+          method: notifications/initialized
+      - allow:
+          method: ping
+      - allow:
+          method: tools/list
+      - allow:
+          method: tools/call
+
+binaries:
+  - /usr/local/bin/node

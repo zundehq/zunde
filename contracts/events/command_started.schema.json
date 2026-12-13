@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "description": "The caller's command was started in the sandbox. Event format version 1.",
+  "properties": {
+    "version": {"type": "integer", "minimum": 1, "maximum": 1},
+    "event": {"type": "string", "enum": ["command_started"]},
+    "source": {"type": "string", "enum": ["session_runner"]},
+    "standing": {"type": "string", "enum": ["observed"]},
+    "at": {
+      "type": "integer",
+      "description": "When the gateway recorded the event, in milliseconds since 1970.",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "tenant": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z0-9_-]*$"},
+    "session": {"type": "string", "minLength": 32, "maxLength": 32, "pattern": "^[a-f0-9]*$"},
+    "number": {
+      "type": "integer",
+      "description": "The source's own count of its events for this session, from 1. A jump is the number of its events that are not in the record.",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "seen_at": {
+      "type": "integer",
+      "description": "When the source saw it, by the source's own account.",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": ["version", "event", "source", "standing", "at", "tenant", "session", "number", "seen_at"],
+  "additionalProperties": false
+}

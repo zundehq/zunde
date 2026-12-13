@@ -1,0 +1,22 @@
+[package]
+name = "platform-cli"
+version = "0.0.0"
+description = "The program agent: a developer's commands to make, check, test, deploy and roll back an agent."
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# A program only. It reads a project's files with core's own readers, and
+# starts the gateway and the session runner as programs, never linking them.
+[[bin]]
+name = "agent"
+path = "src/main.rs"
+
+[dependencies]
+platform-core.workspace = true
+platform-evaluation.workspace = true
+sha2.workspace = true
+httparse.workspace = true
+
+[lints]
+workspace = true

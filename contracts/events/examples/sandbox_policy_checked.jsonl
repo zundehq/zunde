@@ -1,0 +1,2 @@
+{"at":1796256000000,"event":"sandbox_policy_checked","found":"as_reviewed","moment":"before_the_command","number":1,"seen_at":1796255999880,"session":"0123456789abcdef0123456789abcdef","source":"session_runner","standing":"observed","tenant":"tenant-a","version":1}
+{"at":1796256001000,"event":"sandbox_policy_checked","found":"not_as_reviewed","moment":"after_the_command","number":2,"seen_at":1796256000880,"session":"0123456789abcdef0123456789abcdef","source":"session_runner","standing":"observed","tenant":"tenant-a","version":1}

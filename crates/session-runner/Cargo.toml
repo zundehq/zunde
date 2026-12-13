@@ -1,0 +1,17 @@
+[package]
+name = "platform-session-runner"
+version = "0.0.0"
+description = "Starts one sealed session: a session at the gateway, and a sandbox with two exits. Takes both down again."
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "session-runner"
+path = "src/main.rs"
+
+[dependencies]
+platform-core.workspace = true
+
+[lints]
+workspace = true

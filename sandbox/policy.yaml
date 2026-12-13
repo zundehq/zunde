@@ -1,0 +1,24 @@
+# The sandbox policy of every sealed session.
+#
+# The session runner attaches this file, and no other, when it creates a
+# sandbox. It says what a sandbox may touch in its own file system, and it
+# opens no address at all: there is no `network_policies` section.
+#
+# The two exits come from the two providers the runner makes for the session
+# and attaches. Both lead to the gateway and nowhere else:
+#   - the gateway exit, to its agent door, made with agent-door-profile.yaml;
+#   - the model exit, to its model door, made with model-door-profile.yaml.
+# What the sandbox runtime makes of the three together is read back from it
+# before anything runs in the sandbox, and must be effective-policy.yaml.
+version: 1
+
+filesystem_policy:
+  # The working folder and /tmp are the only places that can be written to.
+  include_workdir: true
+  read_only: [/usr, /lib, /etc, /app, /proc, /dev/urandom, /var/log]
+  read_write: [/tmp, /dev/null]
+
+# Without this line a machine that cannot apply the rules above would start
+# the sandbox anyway and only log a warning.
+landlock:
+  compatibility: hard_requirement

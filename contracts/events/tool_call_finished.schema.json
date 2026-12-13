@@ -1,0 +1,53 @@
+{
+  "type": "object",
+  "description": "A tool call from a valid session has ended in its outcome. Event format version 1.",
+  "properties": {
+    "version": {"type": "integer", "minimum": 1, "maximum": 1},
+    "event": {"type": "string", "enum": ["tool_call_finished"]},
+    "source": {"type": "string", "enum": ["gateway"]},
+    "standing": {"type": "string", "enum": ["observed"]},
+    "at": {
+      "type": "integer",
+      "description": "When the gateway recorded the event, in milliseconds since 1970.",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "not_recorded_before": {
+      "type": "integer",
+      "description": "How many events of its own the gateway could not write since the last one it did write. Left out when there were none.",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "tenant": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z0-9_-]*$"},
+    "session": {"type": "string", "minLength": 32, "maxLength": 32, "pattern": "^[a-f0-9]*$"},
+    "outcome": {"type": "string", "enum": ["done", "failed", "unresolved", "denied", "held", "refused"]},
+    "reason": {
+      "type": "string",
+      "enum": ["unlisted_tool", "arguments_do_not_fit", "header_disagrees_with_body", "forbidden_by_policy", "denied_by_operator", "session_ended", "cap_reached", "not_enough_time_left", "untrusted_content", "still_waiting_for_approval", "no_approval_in_time", "too_many_waiting", "could_not_check", "flagged_meanwhile", "no_receipt", "still_unresolved", "answered_from_the_ledger", "settled_by_verifying", "sent", "stale", "read", "read_not_answered", "remembered", "recalled", "memo_too_old", "nothing_remembered", "status_given"]
+    },
+    "tool": {
+      "type": "string",
+      "description": "The tool, if the name was one the gateway offers.",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9_]*$"
+    },
+    "operation": {
+      "type": "string",
+      "description": "The operation key, if the call got far enough to have one. For a tool that only reads it is the key of what was asked, and the ledger holds nothing under it.",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]*$"
+    },
+    "blocked": {
+      "type": "boolean",
+      "description": "The call was stopped because its session had been handed untrusted content: without that it would have been made as it stands, or could have been approved. Only ever true. Left out for every other call."
+    },
+    "answer_not_handed_over": {
+      "type": "boolean",
+      "description": "The call ended as done or failed, and the outside system's answer was not handed to the session: the answer is untrusted content, and the session could not be flagged first. The session was told a fixed note in the answer's place. Only ever true. Left out for every other call."
+    }
+  },
+  "required": ["version", "event", "source", "standing", "at", "tenant", "session", "outcome", "reason"],
+  "additionalProperties": false
+}

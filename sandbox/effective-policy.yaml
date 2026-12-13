@@ -1,0 +1,54 @@
+version: 1
+filesystem_policy:
+  include_workdir: true
+  read_only:
+    - /usr
+    - /lib
+    - /etc
+    - /app
+    - /proc
+    - /dev/urandom
+    - /var/log
+  read_write:
+    - /tmp
+    - /dev/null
+landlock:
+  compatibility: hard_requirement
+network_policies:
+  {model_exit}:
+    name: {model_exit}
+    endpoints:
+      - host: host.openshell.internal
+        port: {model_port}
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: POST
+              path: /v1/messages
+    binaries:
+      - path: /usr/local/bin/node
+  {gateway_exit}:
+    name: {gateway_exit}
+    endpoints:
+      - host: host.openshell.internal
+        path: /mcp
+        port: {agent_port}
+        protocol: mcp
+        enforcement: enforce
+        rules:
+          - allow:
+              method: initialize
+          - allow:
+              method: notifications/initialized
+          - allow:
+              method: ping
+          - allow:
+              method: tools/list
+          - allow:
+              method: tools/call
+        mcp:
+          versions:
+            - '2025-11-25'
+    binaries:
+      - path: /usr/local/bin/node

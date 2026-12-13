@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "description": "A session has made as many tool calls as its policy lets it make in all. Written together with the count of the call that reaches the cap. A session has one such event while its policy's cap stays what it was. If the policy file is changed between two runs of the gateway, a cap below what the session has already made leaves none, and a higher cap gives one more when it is reached. Every tool call after it is rejected and leaves no event of its own: such calls are counted in `requests_rejected`, with the reason `out_of_calls`. Event format version 1.",
+  "properties": {
+    "version": {"type": "integer", "minimum": 1, "maximum": 1},
+    "event": {"type": "string", "enum": ["session_out_of_calls"]},
+    "source": {"type": "string", "enum": ["gateway"]},
+    "standing": {"type": "string", "enum": ["observed"]},
+    "at": {
+      "type": "integer",
+      "description": "When the gateway recorded the event, in milliseconds since 1970.",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "tenant": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z0-9_-]*$"},
+    "session": {"type": "string", "minLength": 32, "maxLength": 32, "pattern": "^[a-f0-9]*$"},
+    "calls": {
+      "type": "integer",
+      "description": "The tool calls the session has made, which is the most its policy lets it make in all (`calls_in_all`).",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": ["version", "event", "source", "standing", "at", "tenant", "session", "calls"],
+  "additionalProperties": false
+}

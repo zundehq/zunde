@@ -1,0 +1,23 @@
+# Evidence from runs: kept on the machine, summarised in the document that cites it.
+evidence/
+results/
+# What the program agent keeps of a project's runs and deployments.
+.agent/
+
+# Never committed: credentials, local databases, local settings.
+.env
+.env.*
+*.pem
+*.key
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+.npmrc
+
+# Build output. A Python cache holds the path it was compiled at.
+/target/
+node_modules/
+__pycache__/
