@@ -19,7 +19,7 @@ What it must get right:
 - **A file is read whole or refused,** and nothing is waited for: not a pipe named in a file's place, and not one put there after the first look. A journal that other accounts can write to is refused.
 - **What it shows is what `stats` counted,** with a bound rounded outwards once more where fewer digits are shown.
 
-[Decision 0039](../../docs/decisions/0039-the-dashboard.md) gives the reasons and what it is built to keep out, and [contracts/numbers.md](../../contracts/numbers.md) the format of what `numbers` prints.
+[contracts/numbers.md](../../contracts/numbers.md) is the format of what `numbers` prints.
 
 Limits: the token is in the address, so it is in the browser's history; it keeps other accounts from the server, not from the files, so keep the files and any page written from them private to your account; open the address as printed, since `localhost` may lead a browser to another account's listener; the page does not renew itself; whoever can write the files decides what the page says, and can make every page slow; one page is counted at a time; the bounds on requests slow an attack on the server down and do not end it.
 
@@ -27,11 +27,9 @@ Limits: the token is in the address, so it is in the browser's history; it keeps
 
 `stats`, `evaluation` and `core`, and `httparse`, the HTTP reader the gateway already uses. Only this package reads files, listens or prints: `stats` does none of it.
 
-## Which invariants it owns
+## What it guarantees
 
-- **24.** The dashboard only shows: it reads the files it is named and changes none, listens on this machine's loopback address alone, answers only a `GET` with its token and its own address, tells the browser to run nothing, and puts nothing from a file into its page as markup.
-
-It is in [docs/invariants.md](../../docs/invariants.md), and what it does not say is in [docs/invariants-reference.md](../../docs/invariants-reference.md).
+- The dashboard only shows: it reads the files it is named and changes none, listens on this machine's loopback address alone, answers only a `GET` with its token and its own address, tells the browser to run nothing, and puts nothing from a file into its page as markup.
 
 ## How to test it
 
@@ -40,8 +38,6 @@ cargo test -p platform-dashboard
 ```
 
 The tests are beside the code in each file, 22 of them, in less than a second: requests read and refused, the page escaped and holding nothing to run, and the command line.
-
-The program is attacked from outside by `inv_24_the_dashboard_only_shows.rs` in [tests/invariants/](../../tests/invariants/README.md), which starts it and sends it bytes. `./check` runs both sets.
 
 To use the program, which is built as `target/debug/dashboard`:
 

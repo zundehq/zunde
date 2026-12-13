@@ -1,6 +1,6 @@
 # The gateway's own tools
 
-Three tools are answered by the gateway itself: `remember`, `recall` and `session_status`. Nothing is asked of an outside system for them, so they have no contract file, and a contract file that declares a tool of one of their names stops the gateway from starting. Their contracts are written in `crates/core/src/own_tools.rs`. Why they are built this way is in [decision 0030](../docs/decisions/0030-the-gateways-own-tools-memory-and-session-status.md).
+Three tools are answered by the gateway itself: `remember`, `recall` and `session_status`. Nothing is asked of an outside system for them, so they have no contract file, and a contract file that declares a tool of one of their names stops the gateway from starting. Their contracts are written in `crates/core/src/own_tools.rs`.
 
 In everything else they are tools like any other:
 
@@ -46,7 +46,7 @@ Gives the memo the session's tenant has under a name, if it is eligible: of the 
 
 A memo of another tenant is never served. A memo that was replaced is never served again, also when the memo that replaced it has run out.
 
-**A memo is untrusted content.** It was written by a program in a sandbox, and a session that was never flagged writes as it stands. So `recall`'s contract says that its answers are untrusted content, and a session that recalls is flagged before it is answered, whether it is served a text or told that there is none. From then on each of its tools follows its rule's `after_untrusted_content` ([policy.md](policy.md)). A rule for `recall` that says `allow` lets a flagged session go on recalling ([decision 0030](../docs/decisions/0030-the-gateways-own-tools-memory-and-session-status.md), as amended on 6 December 2026).
+**A memo is untrusted content.** It was written by a program in a sandbox, and a session that was never flagged writes as it stands. So `recall`'s contract says that its answers are untrusted content, and a session that recalls is flagged before it is answered, whether it is served a text or told that there is none. From then on each of its tools follows its rule's `after_untrusted_content` ([policy.md](policy.md)). A rule for `recall` that says `allow` lets a flagged session go on recalling.
 
 ## `session_status`
 

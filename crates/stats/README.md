@@ -20,19 +20,17 @@ What it must get right:
 - **What is not known is never counted as nought.** It is told apart, and the interval is the one that holds whatever it was. An event missing from an export leaves one session not known, and a place left out one more that the export may show nothing of; a run that was not judged, or in which a rule did not hold, leaves its task not known unless another run settles it.
 - **The guard set's runs are not looked at.** Only the journal is; the program refuses a file of runs that holds one.
 
-[Decision 0038](../../docs/decisions/0038-what-a-number-is.md) gives the reasons, the six families and what is not shown.
-
 Limits: an interval promises nothing if the units influence each other or are no fair sample; each holds on its own, so of forty on a page two can be expected to miss; a number is of the export handed over, as it stands where it ends; tokens are not money.
 
 ## What it may import
 
 `core`, for its JSON values and, in tests, the record's own rebuilding; and `evaluation`, for a run's verdict, a pair, an evaluation set and a journal. It does no input or output.
 
-## Which invariants it owns
+## What it guarantees
 
-- **23.** A number says what it was counted from, and what the files do not settle is shown as not known, never as nought: each share with the exact interval for whatever those units were.
+- A number says what it was counted from, and what the files do not settle is shown as not known, never as nought: each share with the exact interval for whatever those units were.
 
-It is in [docs/invariants.md](../../docs/invariants.md), and what it does not say is in [docs/invariants-reference.md](../../docs/invariants-reference.md). That an interval holds at least 95 times in 100 is not a numbered invariant: it is a measured claim, and decision 0038 says what it rests on.
+That an interval holds at least 95 times in 100 is not one of these guarantees: it is a measured claim.
 
 ## How to test it
 
@@ -41,5 +39,3 @@ cargo test -p platform-stats
 ```
 
 The tests are beside the code in each file, 46 of them, in about ten seconds. Those in `interval.rs` weigh every count that can come out, with chances worked out a second way, and hold some bounds to ones worked out outside the repository. Those in `simulated.rs` draw made-up data whose truth they know, 2,000 times for each world, and take away what would mislead most. Those in `from_record.rs` build real exports with the record's own code and take places out of them.
-
-The numbers are attacked from outside, through the program, by `inv_23_what_is_not_known_is_never_nought.rs` in [tests/invariants/](../../tests/invariants/README.md). `./check` runs both sets.

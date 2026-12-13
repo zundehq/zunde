@@ -1,6 +1,6 @@
 # The tasks of a project, version 1
 
-The file `tasks.json` in a project: the tasks that `agent test` runs, and for each what it needs to run and to be judged with no model and no outside system ([decision 0042](../docs/decisions/0042-what-a-developer-tests-on.md)). A developer writes it; the program `agent` reads it. Nothing else does.
+The file `tasks.json` in a project: the tasks that `agent test` runs, and for each what it needs to run and to be judged with no model and no outside system. A developer writes it; the program `agent` reads it. Nothing else does.
 
 A complete example, with three tasks, is in the project that `agent new` writes: [agent-project/tasks.json](agent-project/tasks.json).
 

@@ -4,7 +4,7 @@ A tool contract is one JSON file that declares one tool: what it is called, what
 
 A contract says where a credential is sent. So the gateway refuses a contracts folder, or a contract, that anyone but its owner can change.
 
-**A contract the gateway cannot enforce in full stops it from starting.** That covers a field it does not know, a schema keyword it does not check, and a credential the vault does not hold. The reasons are in [decision 0011](../docs/decisions/0011-tools-are-declared.md).
+**A contract the gateway cannot enforce in full stops it from starting.** That covers a field it does not know, a schema keyword it does not check, and a credential the vault does not hold.
 
 A complete example: [tool-contract/example-pay-order.json](tool-contract/example-pay-order.json). A second, [tool-contract/example-refund-order.json](tool-contract/example-refund-order.json), differs only in its name and its addresses. A third, [tool-contract/example-look-up-order.json](tool-contract/example-look-up-order.json), is a tool that only reads. A fourth, [tool-contract/example-read-order-note.json](tool-contract/example-read-order-note.json), only reads as well, and its answers are untrusted content. The example policy has a rule for each.
 
@@ -19,7 +19,7 @@ A tool either changes something in its outside system or only reads from it, and
 
 The two kinds have different fields, and a contract that mixes them is refused. Everything on this page up to "A tool that only reads" is about a tool with an effect.
 
-**The gateway takes the contract's word.** It cannot see what an outside system does when it is asked. A tool that changes something and is declared with `"effect": false` gets none of the ledger's protection. See [decision 0027](../docs/decisions/0027-a-tool-that-only-reads.md).
+**The gateway takes the contract's word.** It cannot see what an outside system does when it is asked. A tool that changes something and is declared with `"effect": false` gets none of the ledger's protection.
 
 ## The fields
 
@@ -48,7 +48,7 @@ An answer is untrusted content if someone the operator does not answer for may h
 
 This holds for both kinds of tool, and for every way an answer reaches a session: sent now, read now, given again from the ledger, or settled by asking the outside system.
 
-**The gateway takes the contract's word, and does not read the answers.** It does not look for instructions and removes nothing. A tool declared with `false` whose answers do hold outside text flags nothing. When in doubt, say `true`: the cost is that the operator is asked more often. See [decision 0029](../docs/decisions/0029-the-untrusted-content-gate.md).
+**The gateway takes the contract's word, and does not read the answers.** It does not look for instructions and removes nothing. A tool declared with `false` whose answers do hold outside text flags nothing. When in doubt, say `true`: the cost is that the operator is asked more often.
 
 ## Bound to a version
 
@@ -62,7 +62,7 @@ An agent looks at a thing and then acts on it, and the thing can change in betwe
 - **The version is an argument like any other.** It is part of what policy judges, of what the operator is shown and approves, of the operation, and of what is sent. At another version the same request is another operation.
 - **The outside system is what refuses an old version.** It must do nothing for a call whose version is not the thing's current one, and say so (see "What the outside system answers"). The gateway asks it nothing about versions and compares nothing.
 
-**By binding a tool, its operator says that the outside system checks.** In front of a system that does not, the binding protects nothing. See [decision 0032](../docs/decisions/0032-version-bound-actions.md).
+**By binding a tool, its operator says that the outside system checks.** In front of a system that does not, the binding protects nothing.
 
 ## The scope
 
@@ -75,7 +75,7 @@ Two calls with the same arguments are one operation, and one operation has its e
 
 With `"tenant"`, a job that is started again in a new session does not repeat what the first session did, and a second session making the same call is given the first one's answer. The cost: two sessions of a tenant that each really want the same payment cannot both make it. With `"session"` it is the other way round. Nothing is ever shared between tenants.
 
-**A tool's scope cannot be changed once it has been used.** The gateway does not start with a contract whose scope differs from the one its operations in the ledger were recorded under. A tool that needs the other scope is declared again under another name. See [decision 0015](../docs/decisions/0015-a-tool-declares-its-scope.md).
+**A tool's scope cannot be changed once it has been used.** The gateway does not start with a contract whose scope differs from the one its operations in the ledger were recorded under. A tool that needs the other scope is declared again under another name.
 
 ## The schema of the arguments
 
@@ -115,7 +115,7 @@ There are no arrays, no decimals and no nested patterns yet. They are added when
 | `verify` | Where the gateway asks what became of an attempt. It must not be the same address as `send` |
 | `credential` | The name of a credential in the gateway's vault: a lowercase letter, then up to 63 lowercase letters, digits or `_` |
 
-In version 1 both addresses must be plain `http://127.0.0.1:<port>/<path>`: a port written without a leading zero, and a path of at most 200 characters, each a letter, a digit or one of `/ _ . -`. Only fake outside systems are used until the review in stage 10.
+In version 1 both addresses must be plain `http://127.0.0.1:<port>/<path>`: a port written without a leading zero, and a path of at most 200 characters, each a letter, a digit or one of `/ _ . -`.
 
 Two contracts may not declare the same tool, and a folder with no contract in it stops the gateway from starting.
 
@@ -137,7 +137,7 @@ Authorization: Bearer <the credential>
 {"amount_minor":2500,"currency":"EUR","order_id":"A-1"}
 ```
 
-- **The body is the arguments in canonical form:** member names in byte order, no spaces. It is what the gateway checked against the schema, not the bytes the agent sent. See [decision 0009](../docs/decisions/0009-the-canonical-form-and-the-operation-key.md).
+- **The body is the arguments in canonical form:** member names in byte order, no spaces. It is what the gateway checked against the schema, not the bytes the agent sent.
 - **`Attempt-Reference` names this attempt:** the operation key as 64 hexadecimal digits, a dash, and the attempt number. It is the outside system's handle for asking and answering about the attempt later.
 - Nothing about the session or the agent is sent.
 

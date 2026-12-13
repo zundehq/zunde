@@ -111,6 +111,10 @@ For the other adapter, give them `adapters/ai-sdk` and `ai-sdk`. Nothing of an a
 
 Rust for everything but the adapters, which are TypeScript and run inside a sandbox beside their harness. The workspace forbids `unsafe`, and `unwrap`, `expect`, `panic` and unchecked indexing. `core` does no input or output of its own, reads no clock and draws no random numbers. There is no async: the gateway uses plain threads.
 
+## Security
+
+To report a vulnerability, follow [SECURITY.md](SECURITY.md). Do not open a public issue for it.
+
 ## Licence
 
 Apache-2.0. See [LICENSE](LICENSE).

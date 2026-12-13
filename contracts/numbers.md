@@ -1,6 +1,6 @@
 # The numbers: what `dashboard numbers` prints
 
-**Format version 1.** This is what the program `dashboard` prints when it is asked for the numbers, and what its page shows in another form. [Decision 0038](../docs/decisions/0038-what-a-number-is.md) says what a number is and why; [decision 0039](../docs/decisions/0039-the-dashboard.md) says what the program is.
+**Format version 1.** This is what the program `dashboard` prints when it is asked for the numbers, and what its page shows in another form.
 
 The output is lines of JSON, each ended by a line feed, in plain ASCII: a character outside it is written as a `\u` escape. Every number in it is a whole number.
 
@@ -61,4 +61,4 @@ Two shares, as `security` gives them for an export that shows 40 sessions and le
 
 Four sessions show a flag. Thirty-three show none and are taken at their word. Three show none and are not known, one for each place left out, since a flag is stored in one step with what it tells of and can be missing only where a place is. Three more are not known because each place left out may have held the making of a session the export shows nothing else of. The lower end is the one that holds for 4 sessions in 43, the upper end the one that holds for 10.
 
-Twelve sessions show a denied call, and the other 28 are all not known, with the three the export may show nothing of. The end of a tool call is written on its own, and a place left out may have been the event that said how many such events were not written, so no number bounds what is missing. The upper end is therefore all of them. An export without places left out, that begins after the last start of the gateway, would have given an answer for each session ([decision 0038](../docs/decisions/0038-what-a-number-is.md)).
+Twelve sessions show a denied call, and the other 28 are all not known, with the three the export may show nothing of. The end of a tool call is written on its own, and a place left out may have been the event that said how many such events were not written, so no number bounds what is missing. The upper end is therefore all of them. An export without places left out, that begins after the last start of the gateway, would have given an answer for each session.

@@ -1,6 +1,6 @@
 # The journal of deployments, version 1
 
-The file in which the program `agent` writes down each deploy and each roll back of a project's agent: `.agent/deployments.jsonl` in the project. The current agent version, the one `agent run` starts sessions of, is read from it. The reasons are in [decision 0041](../docs/decisions/0041-the-command-agent.md). [An example](deployments/example-deployments.jsonl).
+The file in which the program `agent` writes down each deploy and each roll back of a project's agent: `.agent/deployments.jsonl` in the project. The current agent version, the one `agent run` starts sessions of, is read from it. [An example](deployments/example-deployments.jsonl).
 
 Only `agent` writes it, and only its owner's account may: `agent` refuses a journal, or a `.agent/` folder, that is a link or that another account can write to, and a project whose folder, or a folder above it, another account can change. A project with no journal has nothing deployed; only a deploy makes one, and listing the versions or a roll back writes nothing. `.agent/` is the developer's own, on this machine, and is not meant to be shared with a project's files.
 

@@ -6,7 +6,7 @@ The platform's process between a sandbox and the outside world. It has two doors
 
 The decisions are `core`'s. This package does the input and output around them.
 
-**Start reading at `src/tool_call.rs`:** one tool call, step by step. [docs/tour.md](../../docs/tour.md) follows one tool call through the files.
+**Start reading at `src/tool_call.rs`:** one tool call, step by step.
 
 | Where, under `src/` | What is there |
 |---|---|
@@ -23,15 +23,12 @@ The decisions are `core`'s. This package does the input and output around them.
 
 `core`, `store-sqlite`, `httparse`, and `rustls`, which only the model door's `tls.rs` names. It must not import the test kit, and nothing imports it: the tests see it only as a running program.
 
-## Which invariants it owns
+## What it guarantees
 
-The gateway applies the rules, and where a rule is a decision, the decision is `core`'s. It has a part in invariants 1, 3 to 10, 13 and 15 to 20, and in the half of invariant 12 that is about the ledger and the record. [REFERENCE.md](REFERENCE.md#which-invariants-it-owns) says, for each, what the gateway's part is and which file keeps it.
+The gateway applies the rules, and where a rule is a decision, the decision is `core`'s. [REFERENCE.md](REFERENCE.md#what-it-guarantees) says, for each rule it has a part in, what that part is and which file keeps it.
 
 ## How to test it
 
 ```
 cargo test -p platform-gateway        # 58 tests of its own parts
-./check                               # those, and the black-box tests against the running program
 ```
-
-The black-box tests need a second build, with crash points, which `./check` makes. See [decision 0012](../../docs/decisions/0012-crash-points-only-in-a-test-build.md).

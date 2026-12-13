@@ -2,8 +2,6 @@
 
 An event is one record of something that happened. The gateway keeps every event in **the record**: a table in its store, beside the ledger, that is only ever added to. This page says what an event looks like, who may say which kind, and how the record is chained so that a change to it is detected.
 
-Why it is built this way is in three decision records: [0024](../../docs/decisions/0024-the-record-lives-in-the-store.md) (where the record lives), [0025](../../docs/decisions/0025-event-format-version-1-and-its-four-sources.md) (the format and its sources) and [0026](../../docs/decisions/0026-a-run-rebuilt-from-an-export.md) (the export).
-
 ## Four sources, two standings
 
 | `source` | `standing` | Who it is | How its events arrive |
@@ -62,11 +60,11 @@ A ledger entry and the event that reports it are one step of the store: both are
 
 **At the model door** the reasons are four others. `model_call_not_readable`: the request was not one the door could read as a model call, by its path, its method, its headers or the length of its body. `model_call_without_session`: it carried no token of a running session. `model_call_does_not_fit`: its session's policy grants no model call, or not this one: a body that is not strict JSON, the model, the length of the reply, a member, a tool or a part of a message that the door does not send on, the API version or a beta feature. `model_call_no_room`: a cap of the session's left no room for it. Nothing was sent on for any of them and nothing was reserved, and they are counted across all sessions, for the reason given above. A model call that was refused because the store could not be asked is counted under `could_not_check`, with the agent door's.
 
-`model_call_finished` is written once for each model call that took room, with the call's count, in one step of the store: both are durable, or neither is. `call` is which of the session's model calls it was. `heard` says how far the call got: `never_sent`, nothing of it left the gateway; `nothing`, it left, or may have, and no reply began that the gateway takes, which is none at all or one whose first lines it refuses; `reply`, a reply began, with the provider's `status`. `cut_off` says why a reply was not passed back to its end, and is left out when it was. Its `session_over` also stands for a gateway that could not find out whether the session still runs, and so took it for over. `tokens_out` and `tokens_in` are what the call counts as against its session's caps: what the reply said it used, and what the call had reserved for whatever the reply did not say ([decision 0033](../../docs/decisions/0033-the-model-door.md)). The event holds nothing of what the model was told or what it said. A call that is still under way, and one whose count could not be written, has no event: in the store it stands at its reservation.
+`model_call_finished` is written once for each model call that took room, with the call's count, in one step of the store: both are durable, or neither is. `call` is which of the session's model calls it was. `heard` says how far the call got: `never_sent`, nothing of it left the gateway; `nothing`, it left, or may have, and no reply began that the gateway takes, which is none at all or one whose first lines it refuses; `reply`, a reply began, with the provider's `status`. `cut_off` says why a reply was not passed back to its end, and is left out when it was. Its `session_over` also stands for a gateway that could not find out whether the session still runs, and so took it for over. `tokens_out` and `tokens_in` are what the call counts as against its session's caps: what the reply said it used, and what the call had reserved for whatever the reply did not say. The event holds nothing of what the model was told or what it said. A call that is still under way, and one whose count could not be written, has no event: in the store it stands at its reservation.
 
 `session_out_of_calls` says when a session reached its cap on calls in all, and how many that is. It is written with the last call the session may make, which is then handled as any other. From that event on the session's tool calls end in no `tool_call_finished`.
 
-`session_flagged` names the tool whose answer the session was flagged for, and in `ledger_entries` how many entries the ledger held at that moment. An intent whose `ledger_sequence` is larger was written for a flagged session. That is what lets the gate be checked afterwards from the events alone, with the policy the session was under ([decision 0029](../../docs/decisions/0029-the-untrusted-content-gate.md)).
+`session_flagged` names the tool whose answer the session was flagged for, and in `ledger_entries` how many entries the ledger held at that moment. An intent whose `ledger_sequence` is larger was written for a flagged session. That is what lets the gate be checked afterwards from the events alone, with the policy the session was under.
 
 ### What `tool_call_finished` says
 
@@ -144,7 +142,7 @@ The session runner makes these from the lines of the sandbox runtime's own log f
 
 These are observed: the sandbox runtime wrote the line, outside the sandbox. Parts of a line all the same come from inside, such as the path of the program that opened a connection or the address it asked for. They say what the program asked, and nothing more.
 
-**A program in a sandbox can write whole lines into that log, and the session runner makes no event of a line it cannot show to be the sandbox runtime's own.** The sandbox runtime notes a connection with the path of the program that opened it, and a path may hold a line feed. The one record is then several lines of text, and the later lines are the program's to write: they can read exactly like the runtime's own. The sandbox runtime counts records and not lines ([docs/facts.md](../../docs/facts.md)). So the session runner asks it for the log, then for one record fewer than the log had lines, then for the log once more, each time at the lowest level, at which the runtime prints every record it counts. What the three answers show:
+**A program in a sandbox can write whole lines into that log, and the session runner makes no event of a line it cannot show to be the sandbox runtime's own.** The sandbox runtime notes a connection with the path of the program that opened it, and a path may hold a line feed. The one record is then several lines of text, and the later lines are the program's to write: they can read exactly like the runtime's own. The sandbox runtime counts records and not lines. So the session runner asks it for the log, then for one record fewer than the log had lines, then for the log once more, each time at the lowest level, at which the runtime prints every record it counts. What the three answers show:
 
 | The log | What is shown | `read` |
 |---|---|---|
@@ -242,7 +240,7 @@ No event holds a credential or a session token.
 
 An observed event of the gateway's holds no arguments of a tool call, no answer of an outside system, and nothing else a caller sent except the name of a tool the gateway offers. The sentence an agent was given is not in it either; `reason` is a fixed word.
 
-A `report` holds whatever the program printed, up to its limit, and events made from the sandbox runtime's log hold the addresses and paths the program asked for. A program in a sandbox is never handed a credential or the session's token, so it has none to print (invariant 10). What a model said, and the arguments it chose, can be in a report. Whoever is given an export is given those.
+A `report` holds whatever the program printed, up to its limit, and events made from the sandbox runtime's log hold the addresses and paths the program asked for. A program in a sandbox is never handed a credential or the session's token, so it has none to print. What a model said, and the arguments it chose, can be in a report. Whoever is given an export is given those.
 
 ## Limits of version 1
 
@@ -263,9 +261,7 @@ Nothing does this by itself. The list is here so that no step is forgotten. A ki
 2. `crates/core/src/record/event.rs`: the kind, its source and its name. For a kind of the gateway's, two questions the compiler asks and one of them is a decision: which session it is about, and whether it is written on its own, which is whether it may carry `not_recorded_before`.
 3. `crates/core/src/record/format.rs`: how it is written and read. Its unit tests read every schema and every example and hold three numbers that then change: how many kinds there are, how many example lines, and how many of those can be handed in.
 4. `crates/core/src/record/rebuild.rs`: what a rebuilt run tells of it. The compiler asks for this.
-5. The code that says it: the gateway, or the session runner. A kind of the gateway's that is written together with something else needs its step in `crates/store-sqlite/src/lib.rs`, beside the ledger entry or the session it goes with. A kind made from a line of the sandbox runtime's log is read in `crates/session-runner/src/sandbox_log.rs`, and what that line looks like is a dated row in `docs/facts.md`.
-6. `tools/deliberate-defects.py`, if a line it names has moved, and the documents that list kinds or count tests: `docs/glossary.md` gives the number of kinds.
-7. In a commit of their own: the tests in `tests/invariants/`. The test that hands in every example reads this folder, so a new example is tried with no change to it.
+5. The code that says it: the gateway, or the session runner. A kind of the gateway's that is written together with something else needs its step in `crates/store-sqlite/src/lib.rs`, beside the ledger entry or the session it goes with. A kind made from a line of the sandbox runtime's log is read in `crates/session-runner/src/sandbox_log.rs`.
 
 A new value of a member is a smaller change of the same shape: a new `reason`, a new reason for a rejection, a new `how` or `read`. The value goes into `event.rs`, where a reason and a rejection each also have a list of all their values that the unit tests walk; into the schema's `enum`; and into the table above that names it.
 

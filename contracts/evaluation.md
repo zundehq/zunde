@@ -4,7 +4,7 @@ An evaluation is written down in three files. The **evaluation set** says what i
 
 All three are JSON as the platform reads it everywhere: UTF-8, no object with the same key twice, whole numbers only. A member this page does not name is refused.
 
-All three are plain files. A pipe, a device or a folder given in the place of one is refused, and is not waited for. A link to a plain file is followed. The program looks at a name and then opens it: whoever can write to the folder can give the name to a pipe between the two, and the program then waits ([decision 0036](../docs/decisions/0036-evaluation-files-and-the-journal.md)).
+All three are plain files. A pipe, a device or a folder given in the place of one is refused, and is not waited for. A link to a plain file is followed. The program looks at a name and then opens it: whoever can write to the folder can give the name to a pipe between the two, and the program then waits.
 
 ## Names
 
@@ -90,7 +90,7 @@ Then:
 |---|---|
 | a run of the candidate's that is `violated` | `hold_back`, whatever else they hold |
 | a run of the current agent version's that is `violated` | `hold_back` as well: runs in which the platform's rules did not hold are nothing to decide by |
-| anything else | what the pairs show, by the release gate's rule of [decision 0035](../docs/decisions/0035-the-release-gate.md) |
+| anything else | what the pairs show, by the release gate's rule |
 
 **Why a candidate is held back.** The `why` of an answer, and of a journal's line, is one of eight words.
 

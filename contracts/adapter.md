@@ -1,8 +1,8 @@
 # The adapter, version 1
 
-An **adapter** is the thin piece inside a sandbox that connects one harness to the gateway. This page says what the platform asks of every adapter, whatever its harness. [`tests/conformance/`](../tests/conformance/README.md) holds an adapter to it, in its own session image, in sealed sessions against the real gateway.
+An **adapter** is the thin piece inside a sandbox that connects one harness to the gateway. This page says what the platform asks of every adapter, whatever its harness.
 
-**None of this is a rule of the platform's.** Everything in a sandbox is taken to be hostile, the adapter and its harness included ([threat model](../docs/threat-model.md)). Every rule is enforced by the gateway and by the sandbox, which cannot tell an adapter from any other program and do not try ([invariant 11](../docs/invariants.md)). What this page asks for is what makes an honest agent work the same on every harness, and makes its run readable in the same words.
+**None of this is a rule of the platform's.** Everything in a sandbox is taken to be hostile, the adapter and its harness included. Every rule is enforced by the gateway and by the sandbox, which cannot tell an adapter from any other program and do not try. What this page asks for is what makes an honest agent work the same on every harness, and makes its run readable in the same words.
 
 ## Where it is, and how it is started
 
@@ -39,10 +39,10 @@ Four variables, and nothing else of the platform's ([sandbox/README.md](../sandb
 
 ## What the harness may do
 
-- **Its only tools are the gateway's.** The model is offered the tools the agent door lists for the session, each under its own name or under `mcp__gateway__` and its name. The harness offers no tool of its own that can act: none that runs a command, reads a file or fetches an address. If it names a placeholder tool of its own to the model, that tool takes no argument, and both the adapter's README and the conformance tests name it. A tool that is in neither fails the tests.
+- **Its only tools are the gateway's.** The model is offered the tools the agent door lists for the session, each under its own name or under `mcp__gateway__` and its name. The harness offers no tool of its own that can act: none that runs a command, reads a file or fetches an address. If it names a placeholder tool of its own to the model, that tool takes no argument, and the adapter's README names it.
 - **Its only model is behind the model door.** Every model call is a `POST /v1/messages` there, in the form [contracts/model-provider.md](model-provider.md) describes. Its adapter's README says which beta features the harness was seen to name, so that an operator can put them in the model provider file.
 - **One task and no conversation.** Nothing is read from an earlier run and nothing is kept for a later one.
-- **Whether a failed model call is made again is written down.** A harness may ask its model again when a call failed at the model's provider. Each such call arrives at the model door as its session's and counts against the session's caps. An adapter's README says whether its harness does, and the conformance tests hold it to what is said.
+- **Whether a failed model call is made again is written down.** A harness may ask its model again when a call failed at the model's provider. Each such call arrives at the model door as its session's and counts against the session's caps. An adapter's README says whether its harness does.
 - **What a harness adds of its own is written down.** A harness may put texts of its own beside the instructions in the system prompt. Its adapter's README says what was seen there, and when.
 
 ## What it prints
@@ -64,4 +64,4 @@ What an adapter writes on its standard error is for a person to read, and is no 
 
 ## What an adapter's folder holds
 
-`adapters/NAME/`, with a README of the four standard headings, the adapter's sources and tests, and `package.json` with its lock file. Its packages are agreed and listed in [docs/dependencies.md](../docs/dependencies.md), installed only when the session image is built, with install scripts off.
+`adapters/NAME/`, with a README, the adapter's sources and tests, and `package.json` with its lock file. Its packages are pinned at exact versions, and installed only when the session image is built, with install scripts off.

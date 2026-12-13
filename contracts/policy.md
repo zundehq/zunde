@@ -2,7 +2,7 @@
 
 A policy says what a session may do. The operator writes every policy into one JSON file, each under a name, and gives the file to the gateway with `--policy`. A session is made under one policy, by name, and keeps it for its life.
 
-The gateway reads the file once, when it starts. **A policy the gateway cannot apply in full stops it from starting.** So does a file that anyone but its owner can change. The reasons are in [decision 0017](../docs/decisions/0017-the-policy-format.md).
+The gateway reads the file once, when it starts. **A policy the gateway cannot apply in full stops it from starting.** So does a file that anyone but its owner can change.
 
 A complete example: [policy/example-policy.json](policy/example-policy.json). It has rules for four tools, `pay_order`, `refund_order`, `look_up_order` and `read_order_note`, and is written to go with the four example tool contracts in [tool-contract/](tool-contract/). The example grants model calls, so a gateway needs a model door to start on it ([model-provider.md](model-provider.md)). Given the file and only some of the contracts, a gateway does not start either, because a policy may not have a rule for a tool that is not offered.
 
@@ -63,7 +63,7 @@ No other field is accepted anywhere in the file.
 For a tool the policy lists, the first of these that applies decides:
 
 1. **Forbidden.** A value is above its limit's `forbidden_above`. The call is denied, and no approval can change that.
-2. **Needs approval.** The rule is `needs_approval`, or a value is above its limit's `needs_approval_above`. The call waits for the operator ([decision 0018](../docs/decisions/0018-the-approval-queue.md)).
+2. **Needs approval.** The rule is `needs_approval`, or a value is above its limit's `needs_approval_above`. The call waits for the operator.
 3. **Allowed.** The call is made as it stands.
 
 "Above" means greater than. With the example: 100.00 is paid as it stands, 100.01 needs the operator's yes, 5,000.00 still only needs a yes, and 5,000.01 is denied.
@@ -88,11 +88,9 @@ What a limit forbids stays forbidden, and what needed the operator's yes anyway 
 
 A call that was decided before its session was flagged is not carried out after it, unless its rule says `"allow"`. Such a call was waiting, for the operator or for its turn, when the flag fell. It ends as refused, and made again it is decided as a flagged session's call. What counts is the moment the gateway writes the call's intent, or counts the read: a call that was past that point when the flag fell goes on.
 
-**A yes counts for a flagged session's call only if the operator was told of the flag.** A request for approval says, in its `why`, when the session's flag is a reason for it. A request that was opened before the session was flagged does not say so, and neither does one that another session opened for the same operation of a shared tool. A flagged session's call gets nothing from such a request, even an approved one: the request is taken away, and the call opens a new one that tells the operator. If the session already has as many requests waiting as it may, which is 16, the call ends as held and the old request is gone all the same. A no stands. The rule is kept where a request is asked for, and not again where a yes is used: [decision 0029](../docs/decisions/0029-the-untrusted-content-gate.md) says what that leaves open for reads made at once.
+**A yes counts for a flagged session's call only if the operator was told of the flag.** A request for approval says, in its `why`, when the session's flag is a reason for it. A request that was opened before the session was flagged does not say so, and neither does one that another session opened for the same operation of a shared tool. A flagged session's call gets nothing from such a request, even an approved one: the request is taken away, and the call opens a new one that tells the operator. If the session already has as many requests waiting as it may, which is 16, the call ends as held and the old request is gone all the same. A no stands. The rule is kept where a request is asked for, and not again where a yes is used.
 
 `"ask"` does not stand in front of an answer the ledger already holds. A call for an operation that is done or failed is given the recorded answer before anybody is asked, and an unresolved attempt is asked about at the outside system, for a flagged session as for any other. Neither sends anything new. `"deny"` stands in front of both.
-
-The reasons, and what this does not protect against, are in [decision 0029](../docs/decisions/0029-the-untrusted-content-gate.md).
 
 ## What a session may use up
 
@@ -118,8 +116,6 @@ An operation shared across a tenant counts for the session whose call sent it.
 
 **The caps are one session's.** A second session under the same policy has them afresh. Nothing here caps a tenant, or a day.
 
-The reasons are in [decision 0028](../docs/decisions/0028-caps-and-time.md).
-
 ## How many calls a session may make in all
 
 `session_caps` count what was sent for one tool. `calls_in_all` counts what a session asks for: **every tool call, whatever becomes of it.** A call that was done, failed, denied, held or refused counts, and so does a call under a name no tool has, and a call of one of the gateway's own tools. Asking which tools there are does not count.
@@ -131,8 +127,6 @@ The record says it once while the cap stays what it was. The cap is read from th
 A call that cannot be counted, because the store does not take the count, is refused.
 
 Every policy must say `calls_in_all`: there is no number the gateway could safely assume. A session whose policy has been taken out of the file may do nothing, and makes at most 100 calls, all of them denied.
-
-The reasons are in [decision 0031](../docs/decisions/0031-a-cap-on-all-of-a-sessions-calls.md).
 
 ## What a session may use of its model
 
@@ -168,7 +162,7 @@ A model call is not a tool call, and `calls_in_all` does not count it. A session
 
 **Tokens are counted, not money.** Prices are the provider's and change. A limit in money belongs on the key, at the provider.
 
-**The caps are one session's,** as a tool's are. The reasons are in [decision 0033](../docs/decisions/0033-the-model-door.md).
+**The caps are one session's,** as a tool's are.
 
 ## Rules for the gateway's own tools
 

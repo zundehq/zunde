@@ -1,6 +1,6 @@
 # The agent definition, version 1
 
-The file that writes one agent version down: `agent.json`, with the agent's instructions in a text file beside it. A developer writes it; the program `agent` reads it ([decision 0040](../docs/decisions/0040-the-agent-definition.md)). The gateway and the session runner never read it.
+The file that writes one agent version down: `agent.json`, with the agent's instructions in a text file beside it. A developer writes it; the program `agent` reads it. The gateway and the session runner never read it.
 
 A complete example is the project that `agent new` writes: [agent-project/](agent-project/agent.json), with [its instructions](agent-project/instructions.md).
 
@@ -42,7 +42,7 @@ The file is strict JSON: UTF-8, no member twice, whole numbers only, and no memb
 
 ## The agent version
 
-An agent version is named by the agent's name, a dash, and the first twelve of the 64 hexadecimal digits of a SHA-256 hash: `orders-3f9a0c1d2e4b`. The hash is taken of the definition in canonical form, with the instructions' text in the place of their file's name. The canonical form is the gateway's: members in the byte order of their names, no spaces, strings escaped as JSON escapes them ([decision 0009](../docs/decisions/0009-the-canonical-form-and-the-operation-key.md)).
+An agent version is named by the agent's name, a dash, and the first twelve of the 64 hexadecimal digits of a SHA-256 hash: `orders-3f9a0c1d2e4b`. The hash is taken of the definition in canonical form, with the instructions' text in the place of their file's name. The canonical form is the gateway's: members in the byte order of their names, no spaces, strings escaped as JSON escapes them.
 
 So the same two files give the same version on any machine, and a change of one byte in either gives another. The file's own spacing and the order of its members do not count. The name fits the evaluation files' rule for an agent version ([evaluation.md](evaluation.md)).
 
@@ -54,7 +54,7 @@ A session of an agent version is made by the session runner, and the adapter run
 node /app/adapter/main.js --model claude-opus-5-5 --max-turns 12 --max-budget-usd 0.50 --max-reply-tokens 4096 --instructions-on-input
 ```
 
-With `--instructions-on-input`, the adapter's standard input is one JSON object with exactly two members, `instructions` and `task`, each text that is not empty. `agent` writes it in canonical form, each member once; the adapter's JSON reader takes the last of a member given twice. The adapter gives the instructions to the harness as its system prompt, and the task as the prompt. A harness may put texts of its own beside them: the Claude harness puts two short ones first ([adapters/claude/README.md](../adapters/claude/README.md)). Without the option, all of standard input is the task, and the harness gets no instructions, as before stage 8.
+With `--instructions-on-input`, the adapter's standard input is one JSON object with exactly two members, `instructions` and `task`, each text that is not empty. `agent` writes it in canonical form, each member once; the adapter's JSON reader takes the last of a member given twice. The adapter gives the instructions to the harness as its system prompt, and the task as the prompt. A harness may put texts of its own beside them: the Claude harness puts two short ones first ([adapters/claude/README.md](../adapters/claude/README.md)). Without the option, all of standard input is the task, and the harness gets no instructions.
 
 ## What a definition cannot say
 
