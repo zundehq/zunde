@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1060" viewBox="0 0 1200 1060" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
 <title id="title">How Zunde fits together</title>
-<desc id="desc">An agent and its harness run in a sandbox, one per session, whose only two exits lead to the gateway: tool calls to its agent door and model calls to its model door. The gateway checks each tool call in nine steps, writes the intent to the ledger before it sends anything, sends it once to the outside system with a credential from its vault, and records the receipt. Model calls are held to the session's policy and sent on to the model provider over TLS 1.3 with the key added by the gateway. The operator approves calls and the session runner makes and takes down sealed sessions through the operator door. Everything is stored in one SQLite file: the ledger, the record of events, sessions and counts, model use and memos. After the fact, the record can be checked and exported to the dashboard, and the program evaluate decides whether a new agent version may be deployed.</desc>
+<desc id="desc">An agent, on any agent SDK through a thin adapter written for it, runs in a sandbox, one per session, whose only two exits lead to the gateway: tool calls to its agent door and model calls to its model door. The gateway checks each tool call in nine steps, writes the intent to the ledger before it sends anything, sends it once to the outside system with a credential from its vault, and records the receipt. Model calls are held to the session's policy and sent on to the model provider over TLS 1.3 with the key added by the gateway. The operator approves calls and the session runner makes and takes down sealed sessions through the operator door. Everything is stored in one SQLite file: the ledger, the record of events, sessions and counts, model use and memos. After the fact, the record can be checked and exported to the dashboard, and the program evaluate decides whether a new agent version may be deployed.</desc>
 <defs>
 <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fe0"/></marker>
 <marker id="a-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8250df"/></marker>
@@ -19,17 +19,19 @@
 <text x="48" y="182" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">image that Podman builds</text>
 <rect x="48" y="198" width="228" height="312" rx="8" fill="#ffffff" stroke="#e3c66d" stroke-width="1.5"/>
 <text x="62" y="222" font-size="14" font-weight="bold" fill="#1f2328" text-anchor="start">Harness</text>
-<text x="62" y="241" font-size="12.5" font-weight="normal" fill="#1f2328" text-anchor="start">the Claude Agent SDK, or</text>
-<text x="62" y="257" font-size="12.5" font-weight="normal" fill="#1f2328" text-anchor="start">the Vercel AI SDK</text>
-<rect x="60" y="312" width="204" height="120" rx="6" fill="#fffdf6" stroke="#e3c66d" stroke-width="1.5"/>
-<text x="72" y="334" font-size="13.5" text-anchor="start"><tspan font-weight="bold" fill="#1f2328">Adapter</tspan><tspan dx="8" font-weight="normal" fill="#59636e">TypeScript</tspan></text>
-<text x="72" y="354" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">starts the harness on a</text>
-<text x="72" y="370" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">hardened baseline: its only</text>
-<text x="72" y="386" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">tools are the gateway's</text>
-<text x="72" y="402" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">decides nothing</text>
-<text x="72" y="418" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">prints reports, kept as claims</text>
-<text x="62" y="462" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">task on standard input,</text>
-<text x="62" y="478" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">reports on standard output</text>
+<text x="62" y="241" font-size="12.5" font-weight="normal" fill="#1f2328" text-anchor="start">any agent SDK, through an</text>
+<text x="62" y="257" font-size="12.5" font-weight="normal" fill="#1f2328" text-anchor="start">adapter written for it</text>
+<text x="62" y="281" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start" font-style="italic">Tested so far with the</text>
+<text x="62" y="297" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start" font-style="italic">Claude Agent SDK and</text>
+<text x="62" y="313" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start" font-style="italic">the Vercel AI SDK</text>
+<rect x="60" y="330" width="204" height="104" rx="6" fill="#fffdf6" stroke="#e3c66d" stroke-width="1.5"/>
+<text x="72" y="352" font-size="13.5" text-anchor="start"><tspan font-weight="bold" fill="#1f2328">Adapter</tspan><tspan dx="8" font-weight="normal" fill="#59636e">one per SDK</tspan></text>
+<text x="72" y="372" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">connects the SDK to the</text>
+<text x="72" y="388" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">gateway: no tools but the</text>
+<text x="72" y="404" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">gateway's; decides nothing;</text>
+<text x="72" y="420" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">prints reports, kept as claims</text>
+<text x="62" y="464" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">task on standard input,</text>
+<text x="62" y="480" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">reports on standard output</text>
 <circle cx="54" cy="530" r="2.5" fill="#b7862b"/>
 <text x="62" y="534" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">Holds placeholders only:</text>
 <text x="62" y="550" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">never a token, never a key</text>
