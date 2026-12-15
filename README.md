@@ -2,8 +2,6 @@
 
 A platform that makes AI agents safe to run in production. An agent runs sealed in a sandbox, and everything it does to the outside world goes through one gateway that checks it, records it, and makes sure it happens at most once.
 
-Not yet released: the formats and the commands may still change. Website: [zunde.ai](https://zunde.ai).
-
 ## How it works
 
 ![How Zunde fits together: the sandbox and its two exits, the gateway's agent, model and operator doors with the steps of a tool call and a model call, the outside systems and the model provider, the operator and the session runner, the store, and what reads the record after the fact](assets/architecture.svg)
